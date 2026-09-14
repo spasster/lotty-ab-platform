@@ -1,0 +1,113 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: ab-mongodb
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - ab-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: ab-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    networks:
+      - ab-network
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24
+    container_name: ab-clickhouse
+    ports:
+      - '8123:8123'
+      - '9000:9000'
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    networks:
+      - ab-network
+
+  mongo-express:
+    image: mongo-express:1.0.2-20-alpine3.19
+    container_name: ab-mongo-express
+    ports:
+      - '8081:8081'
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - mongodb
+    networks:
+      - ab-network
+
+  backend:
+    build:
+      context: ./ab-service
+      dockerfile: Dockerfile
+    container_name: ab-backend
+    ports:
+      - '3000:3000'
+    env_file:
+      - ./ab-service/.env
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/ab-platform
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - CLICKHOUSE_URL=http://clickhouse:8123
+    depends_on:
+      - mongodb
+      - redis
+      - clickhouse
+    networks:
+      - ab-network
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: ab-prometheus
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./ab-service/infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=30d'
+    depends_on:
+      - backend
+    networks:
+      - ab-network
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: ab-grafana
+    ports:
+      - '3001:3000'
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./ab-service/infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ab-service/infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - ab-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+  clickhouse_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  ab-network:
+    driver: bridge

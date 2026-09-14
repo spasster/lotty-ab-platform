@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="281" failures="0" errors="0" time="4.026">
+  <testsuite name="TeamsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="1.174" tests="14">
+    <testcase classname="TeamsService create creates team with correct fields" name="TeamsService create creates team with correct fields" time="0.012">
+    </testcase>
+    <testcase classname="TeamsService findById returns team when found" name="TeamsService findById returns team when found" time="0.003">
+    </testcase>
+    <testcase classname="TeamsService findById throws BadRequestException for invalid ObjectId" name="TeamsService findById throws BadRequestException for invalid ObjectId" time="0.012">
+    </testcase>
+    <testcase classname="TeamsService findById throws NotFoundException when team not found" name="TeamsService findById throws NotFoundException when team not found" time="0.001">
+    </testcase>
+    <testcase classname="TeamsService findAll returns teams sorted by createdAt desc" name="TeamsService findAll returns teams sorted by createdAt desc" time="0">
+    </testcase>
+    <testcase classname="TeamsService update updates team fields and saves" name="TeamsService update updates team fields and saves" time="0.003">
+    </testcase>
+    <testcase classname="TeamsService addToTeam throws NotFoundException when user not found" name="TeamsService addToTeam throws NotFoundException when user not found" time="0.001">
+    </testcase>
+    <testcase classname="TeamsService addToTeam adds experimenter to memberIds and sets user teamId" name="TeamsService addToTeam adds experimenter to memberIds and sets user teamId" time="0.001">
+    </testcase>
+    <testcase classname="TeamsService addToTeam adds approver to approverIds" name="TeamsService addToTeam adds approver to approverIds" time="0">
+    </testcase>
+    <testcase classname="TeamsService addToTeam throws BadRequestException when experimenter already in team" name="TeamsService addToTeam throws BadRequestException when experimenter already in team" time="0.001">
+    </testcase>
+    <testcase classname="TeamsService addToTeam throws BadRequestException when role is not experimenter or approver" name="TeamsService addToTeam throws BadRequestException when role is not experimenter or approver" time="0.001">
+    </testcase>
+    <testcase classname="TeamsService removeFromTeam removes user from memberIds and approverIds and clears user teamId" name="TeamsService removeFromTeam removes user from memberIds and approverIds and clears user teamId" time="0.001">
+    </testcase>
+    <testcase classname="TeamsService findByMemberId returns team when member belongs to team" name="TeamsService findByMemberId returns team when member belongs to team" time="0.001">
+    </testcase>
+    <testcase classname="TeamsService findByMemberId returns null when no team found" name="TeamsService findByMemberId returns null when no team found" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="SubjectProtectionService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="1.384" tests="14">
+    <testcase classname="SubjectProtectionService isOnCooldown returns false when no record" name="SubjectProtectionService isOnCooldown returns false when no record" time="0.013">
+    </testcase>
+    <testcase classname="SubjectProtectionService isOnCooldown returns false when cooldownUntil is null" name="SubjectProtectionService isOnCooldown returns false when cooldownUntil is null" time="0.001">
+    </testcase>
+    <testcase classname="SubjectProtectionService isOnCooldown returns true when cooldownUntil is in the future" name="SubjectProtectionService isOnCooldown returns true when cooldownUntil is in the future" time="0.002">
+    </testcase>
+    <testcase classname="SubjectProtectionService isOnCooldown returns false and clears cooldown when cooldownUntil expired" name="SubjectProtectionService isOnCooldown returns false and clears cooldown when cooldownUntil expired" time="0.003">
+    </testcase>
+    <testcase classname="SubjectProtectionService countActiveEnrollments returns 0 when no decisions" name="SubjectProtectionService countActiveEnrollments returns 0 when no decisions" time="0.001">
+    </testcase>
+    <testcase classname="SubjectProtectionService countActiveEnrollments returns count of decisions with non-null experimentId after populate" name="SubjectProtectionService countActiveEnrollments returns count of decisions with non-null experimentId after populate" time="0.003">
+    </testcase>
+    <testcase classname="SubjectProtectionService getAvailableSlots returns maxConcurrent when no enrollments" name="SubjectProtectionService getAvailableSlots returns maxConcurrent when no enrollments" time="0.003">
+    </testcase>
+    <testcase classname="SubjectProtectionService getAvailableSlots returns max(0, maxConcurrent - enrollments)" name="SubjectProtectionService getAvailableSlots returns max(0, maxConcurrent - enrollments)" time="0.001">
+    </testcase>
+    <testcase classname="SubjectProtectionService selectTopExperiments returns empty array when applicable is empty" name="SubjectProtectionService selectTopExperiments returns empty array when applicable is empty" time="0.001">
+    </testcase>
+    <testcase classname="SubjectProtectionService selectTopExperiments returns top N by priority" name="SubjectProtectionService selectTopExperiments returns top N by priority" time="0.001">
+    </testcase>
+    <testcase classname="SubjectProtectionService isAlreadyEnrolled returns false when no decision" name="SubjectProtectionService isAlreadyEnrolled returns false when no decision" time="0">
+    </testcase>
+    <testcase classname="SubjectProtectionService isAlreadyEnrolled returns true when decision exists" name="SubjectProtectionService isAlreadyEnrolled returns true when decision exists" time="0.005">
+    </testcase>
+    <testcase classname="SubjectProtectionService recordEnrollment creates new cooldown record and increments count" name="SubjectProtectionService recordEnrollment creates new cooldown record and increments count" time="0.002">
+    </testcase>
+    <testcase classname="SubjectProtectionService recordEnrollment sets cooldownUntil when enrollment count reaches trigger" name="SubjectProtectionService recordEnrollment sets cooldownUntil when enrollment count reaches trigger" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="UsersService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="1.408" tests="20">
+    <testcase classname="UsersService findById returns user when found" name="UsersService findById returns user when found" time="0.022">
+    </testcase>
+    <testcase classname="UsersService findById throws NotFoundException when user not found" name="UsersService findById throws NotFoundException when user not found" time="0.015">
+    </testcase>
+    <testcase classname="UsersService findByEmail returns user when found" name="UsersService findByEmail returns user when found" time="0.001">
+    </testcase>
+    <testcase classname="UsersService findByEmail returns null when not found" name="UsersService findByEmail returns null when not found" time="0.001">
+    </testcase>
+    <testcase classname="UsersService findByRole returns users with role and active status" name="UsersService findByRole returns users with role and active status" time="0.003">
+    </testcase>
+    <testcase classname="UsersService generateTelegramToken returns token and updates user with token and expiry" name="UsersService generateTelegramToken returns token and updates user with token and expiry" time="0.005">
+    </testcase>
+    <testcase classname="UsersService linkTelegramChatId throws NotFoundException when token invalid" name="UsersService linkTelegramChatId throws NotFoundException when token invalid" time="0.001">
+    </testcase>
+    <testcase classname="UsersService linkTelegramChatId throws BadRequestException when token expired" name="UsersService linkTelegramChatId throws BadRequestException when token expired" time="0.007">
+    </testcase>
+    <testcase classname="UsersService linkTelegramChatId updates notificationSettings and clears token when valid" name="UsersService linkTelegramChatId updates notificationSettings and clears token when valid" time="0.002">
+    </testcase>
+    <testcase classname="UsersService updateNotificationSettings merges telegram settings and saves" name="UsersService updateNotificationSettings merges telegram settings and saves" time="0.002">
+    </testcase>
+    <testcase classname="UsersService findAll returns users sorted by createdAt desc" name="UsersService findAll returns users sorted by createdAt desc" time="0.001">
+    </testcase>
+    <testcase classname="UsersService updateRole updates role and saves" name="UsersService updateRole updates role and saves" time="0.001">
+    </testcase>
+    <testcase classname="UsersService updateRole throws BadRequestException for invalid role" name="UsersService updateRole throws BadRequestException for invalid role" time="0.034">
+    </testcase>
+    <testcase classname="UsersService updateStatus updates status and saves" name="UsersService updateStatus updates status and saves" time="0.002">
+    </testcase>
+    <testcase classname="UsersService updateStatus throws BadRequestException for invalid status" name="UsersService updateStatus throws BadRequestException for invalid status" time="0.001">
+    </testcase>
+    <testcase classname="UsersService assignToTeam assigns teamId when valid teamId provided" name="UsersService assignToTeam assigns teamId when valid teamId provided" time="0.001">
+    </testcase>
+    <testcase classname="UsersService assignToTeam clears teamId when teamId is null" name="UsersService assignToTeam clears teamId when teamId is null" time="0">
+    </testcase>
+    <testcase classname="UsersService assignToTeam throws BadRequestException for invalid team ID" name="UsersService assignToTeam throws BadRequestException for invalid team ID" time="0.001">
+    </testcase>
+    <testcase classname="UsersService findActiveAdmins returns users with admin role and active status" name="UsersService findActiveAdmins returns users with admin role and active status" time="0.001">
+    </testcase>
+    <testcase classname="UsersService findActiveApprovers returns users with approver role and active status" name="UsersService findActiveApprovers returns users with approver role and active status" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="NotificationsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="2.443" tests="11">
+    <testcase classname="NotificationsService send enqueues payload to notification queue with retry options" name="NotificationsService send enqueues payload to notification queue with retry options" time="0.023">
+    </testcase>
+    <testcase classname="NotificationsService deliver sends to team Telegram channel when experiment has team with telegram channel" name="NotificationsService deliver sends to team Telegram channel when experiment has team with telegram channel" time="0.004">
+    </testcase>
+    <testcase classname="NotificationsService deliver does not send to team channel when channel type is not set" name="NotificationsService deliver does not send to team channel when channel type is not set" time="0.006">
+    </testcase>
+    <testcase classname="NotificationsService deliver does not send to team channel when payload has no experimentId" name="NotificationsService deliver does not send to team channel when payload has no experimentId" time="0.002">
+    </testcase>
+    <testcase classname="NotificationsService deliver sends Telegram to recipient when telegram is configured" name="NotificationsService deliver sends Telegram to recipient when telegram is configured" time="0.009">
+    </testcase>
+    <testcase classname="NotificationsService deliver sends email to recipient when email is configured" name="NotificationsService deliver sends email to recipient when email is configured" time="0.006">
+    </testcase>
+    <testcase classname="NotificationsService deliver sends both Telegram and email when both are configured" name="NotificationsService deliver sends both Telegram and email when both are configured" time="0.003">
+    </testcase>
+    <testcase classname="NotificationsService deliver does not create notification record when no recipients" name="NotificationsService deliver does not create notification record when no recipients" time="0.002">
+    </testcase>
+    <testcase classname="NotificationsService deliver uses user.email as fallback when email.address is not set" name="NotificationsService deliver uses user.email as fallback when email.address is not set" time="0.003">
+    </testcase>
+    <testcase classname="NotificationsService deliver getNotifications returns user notifications" name="NotificationsService deliver getNotifications returns user notifications" time="0.007">
+    </testcase>
+    <testcase classname="NotificationsService deliver markAsRead updates notification" name="NotificationsService deliver markAsRead updates notification" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="ReportsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="2.415" tests="15">
+    <testcase classname="ReportsService generateReport throws NotFoundException when experiment has no variants" name="ReportsService generateReport throws NotFoundException when experiment has no variants" time="0.04">
+    </testcase>
+    <testcase classname="ReportsService generateReport returns report with experimentId, period and variants" name="ReportsService generateReport returns report with experimentId, period and variants" time="0.011">
+    </testcase>
+    <testcase classname="ReportsService generateReport calls decisionModel with experimentId, source and date range" name="ReportsService generateReport calls decisionModel with experimentId, source and date range" time="0.002">
+    </testcase>
+    <testcase classname="ReportsService generateReport calls clickhouse.queryEvents with decisionIds and date range" name="ReportsService generateReport calls clickhouse.queryEvents with decisionIds and date range" time="0.004">
+    </testcase>
+    <testcase classname="ReportsService generateReport includes core metrics in variant rows" name="ReportsService generateReport includes core metrics in variant rows" time="0.001">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns count aggregation" name="ReportsService calculateMetric returns count aggregation" time="0.049">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns rate aggregation (numerator/denominator)" name="ReportsService calculateMetric returns rate aggregation (numerator/denominator)" time="0.005">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns 0 for rate when denominator is zero" name="ReportsService calculateMetric returns 0 for rate when denominator is zero" time="0.003">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns sum aggregation from properties" name="ReportsService calculateMetric returns sum aggregation from properties" time="0.008">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns avg aggregation" name="ReportsService calculateMetric returns avg aggregation" time="0.002">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns 0 for avg when no events" name="ReportsService calculateMetric returns 0 for avg when no events" time="0">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns percentile aggregation" name="ReportsService calculateMetric returns percentile aggregation" time="0.001">
+    </testcase>
+    <testcase classname="ReportsService calculateMetric returns 0 for unknown aggregation" name="ReportsService calculateMetric returns 0 for unknown aggregation" time="0.001">
+    </testcase>
+    <testcase classname="ReportsService reportToCsv with meta prepends header block (experiment, hypothesis, period)" name="ReportsService reportToCsv with meta prepends header block (experiment, hypothesis, period)" time="0.004">
+    </testcase>
+    <testcase classname="ReportsService reportToCsv without meta returns only table" name="ReportsService reportToCsv without meta returns only table" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="DataQualityService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:59" time="1.336" tests="5">
+    <testcase classname="DataQualityService checkDataQuality does not call notifications when no running experiments" name="DataQualityService checkDataQuality does not call notifications when no running experiments" time="0.007">
+    </testcase>
+    <testcase classname="DataQualityService checkDataQuality sends HIGH_REJECTION_RATE when unattributed/total &gt; 0.1" name="DataQualityService checkDataQuality sends HIGH_REJECTION_RATE when unattributed/total &gt; 0.1" time="0.003">
+    </testcase>
+    <testcase classname="DataQualityService checkDataQuality does not send rejection notification when rate &lt;= 0.1" name="DataQualityService checkDataQuality does not send rejection notification when rate &lt;= 0.1" time="0.001">
+    </testcase>
+    <testcase classname="DataQualityService checkDataQuality sends TRAFFIC_IMBALANCE when variant deviation &gt; 5%" name="DataQualityService checkDataQuality sends TRAFFIC_IMBALANCE when variant deviation &gt; 5%" time="0.002">
+    </testcase>
+    <testcase classname="DataQualityService checkDataQuality sends INSUFFICIENT_DATA when decisions &lt; 1000 and 7+ days running" name="DataQualityService checkDataQuality sends INSUFFICIENT_DATA when decisions &lt; 1000 and 7+ days running" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="FlagsController" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:00" time="1.206" tests="7">
+    <testcase classname="FlagsController create should create a flag and return it" name="FlagsController create should create a flag and return it" time="0.007">
+    </testcase>
+    <testcase classname="FlagsController create should throw when service throws ConflictException" name="FlagsController create should throw when service throws ConflictException" time="0.006">
+    </testcase>
+    <testcase classname="FlagsController findAll should return array of flags" name="FlagsController findAll should return array of flags" time="0.002">
+    </testcase>
+    <testcase classname="FlagsController findByKey should return flag by key" name="FlagsController findByKey should return flag by key" time="0.001">
+    </testcase>
+    <testcase classname="FlagsController findByKey should throw when flag not found" name="FlagsController findByKey should throw when flag not found" time="0.001">
+    </testcase>
+    <testcase classname="FlagsController updateDefaultValue should update default value and return flag" name="FlagsController updateDefaultValue should update default value and return flag" time="0.001">
+    </testcase>
+    <testcase classname="FlagsController updateDefaultValue should throw when flag not found" name="FlagsController updateDefaultValue should throw when flag not found" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="AuthService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:00" time="0.472" tests="6">
+    <testcase classname="AuthService login returns accessToken and user on valid credentials" name="AuthService login returns accessToken and user on valid credentials" time="0.008">
+    </testcase>
+    <testcase classname="AuthService login throws UnauthorizedException when user not found" name="AuthService login throws UnauthorizedException when user not found" time="0.035">
+    </testcase>
+    <testcase classname="AuthService login throws UnauthorizedException on wrong password" name="AuthService login throws UnauthorizedException on wrong password" time="0.001">
+    </testcase>
+    <testcase classname="AuthService login throws UnauthorizedException when user is inactive" name="AuthService login throws UnauthorizedException when user is inactive" time="0.007">
+    </testcase>
+    <testcase classname="AuthService createUserByAdmin creates a new user and returns sanitised profile" name="AuthService createUserByAdmin creates a new user and returns sanitised profile" time="0.002">
+    </testcase>
+    <testcase classname="AuthService createUserByAdmin throws ConflictException when email already exists" name="AuthService createUserByAdmin throws ConflictException when email already exists" time="0.015">
+    </testcase>
+  </testsuite>
+  <testsuite name="NotificationsProcessor" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.448" tests="2">
+    <testcase classname="NotificationsProcessor calls deliver with job.data on process" name="NotificationsProcessor calls deliver with job.data on process" time="0.001">
+    </testcase>
+    <testcase classname="NotificationsProcessor rethrows when deliver throws so Bull can retry" name="NotificationsProcessor rethrows when deliver throws so Bull can retry" time="0.018">
+    </testcase>
+  </testsuite>
+  <testsuite name="HealthController" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.316" tests="4">
+    <testcase classname="HealthController GET /health — liveness returns status ok and a timestamp" name="HealthController GET /health — liveness returns status ok and a timestamp" time="0.004">
+    </testcase>
+    <testcase classname="HealthController GET /ready — readiness (all healthy) returns ready when MongoDB and ClickHouse are available" name="HealthController GET /ready — readiness (all healthy) returns ready when MongoDB and ClickHouse are available" time="0.001">
+    </testcase>
+    <testcase classname="HealthController GET /ready — negative: DB down returns not_ready with 503 when MongoDB is disconnected" name="HealthController GET /ready — negative: DB down returns not_ready with 503 when MongoDB is disconnected" time="0">
+    </testcase>
+    <testcase classname="HealthController GET /ready — negative: ClickHouse down returns not_ready with 503 when ClickHouse is unavailable" name="HealthController GET /ready — negative: ClickHouse down returns not_ready with 503 when ClickHouse is unavailable" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="GuardrailsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:59" time="1.773" tests="5">
+    <testcase classname="GuardrailsService checkGuardrails does nothing when no running experiments" name="GuardrailsService checkGuardrails does nothing when no running experiments" time="0.002">
+    </testcase>
+    <testcase classname="GuardrailsService checkGuardrails skips guardrails without windowMinutes or threshold" name="GuardrailsService checkGuardrails skips guardrails without windowMinutes or threshold" time="0.002">
+    </testcase>
+    <testcase classname="GuardrailsService checkGuardrails calls pause and records event when metric exceeds threshold (action pause)" name="GuardrailsService checkGuardrails calls pause and records event when metric exceeds threshold (action pause)" time="0.006">
+    </testcase>
+    <testcase classname="GuardrailsService checkGuardrails calls rollbackToControl when action is rollback" name="GuardrailsService checkGuardrails calls rollbackToControl when action is rollback" time="0.006">
+    </testcase>
+    <testcase classname="GuardrailsService checkGuardrails does not trigger when metric value is below threshold" name="GuardrailsService checkGuardrails does not trigger when metric value is below threshold" time="0.003">
+    </testcase>
+  </testsuite>
+  <testsuite name="LearningsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="3.19" tests="17">
+    <testcase classname="LearningsService createOrUpdateFromComplete creates new learning with data from experiment only (DTO has no learning fields)" name="LearningsService createOrUpdateFromComplete creates new learning with data from experiment only (DTO has no learning fields)" time="0.025">
+    </testcase>
+    <testcase classname="LearningsService createOrUpdateFromComplete uses experiment hypothesis, tags and notes (complete DTO has no learning fields)" name="LearningsService createOrUpdateFromComplete uses experiment hypothesis, tags and notes (complete DTO has no learning fields)" time="0.002">
+    </testcase>
+    <testcase classname="LearningsService createOrUpdateFromComplete updates existing learning when one exists (data from experiment)" name="LearningsService createOrUpdateFromComplete updates existing learning when one exists (data from experiment)" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService findOneByExperimentId throws BadRequestException for invalid experiment id" name="LearningsService findOneByExperimentId throws BadRequestException for invalid experiment id" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService findOneByExperimentId throws NotFoundException when learning not found" name="LearningsService findOneByExperimentId throws NotFoundException when learning not found" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService findOneByExperimentId returns learning when found" name="LearningsService findOneByExperimentId returns learning when found" time="0.002">
+    </testcase>
+    <testcase classname="LearningsService update updates learning and writes changelog" name="LearningsService update updates learning and writes changelog" time="0.004">
+    </testcase>
+    <testcase classname="LearningsService findAll applies filters when no search" name="LearningsService findAll applies filters when no search" time="0.006">
+    </testcase>
+    <testcase classname="LearningsService findAll uses $or regex substring search when search is provided" name="LearningsService findAll uses $or regex substring search when search is provided" time="0.007">
+    </testcase>
+    <testcase classname="LearningsService findSimilar returns empty array when learning not found for experiment" name="LearningsService findSimilar returns empty array when learning not found for experiment" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService findSimilar returns similar learnings excluding current, with score and hadGuardrailTriggers" name="LearningsService findSimilar returns similar learnings excluding current, with score and hadGuardrailTriggers" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService ensureLearningFilledForComplete does not throw when DTO has hypothesis" name="LearningsService ensureLearningFilledForComplete does not throw when DTO has hypothesis" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService ensureLearningFilledForComplete does not throw when DTO has notes" name="LearningsService ensureLearningFilledForComplete does not throw when DTO has notes" time="0.003">
+    </testcase>
+    <testcase classname="LearningsService ensureLearningFilledForComplete does not throw when experiment has hypothesis" name="LearningsService ensureLearningFilledForComplete does not throw when experiment has hypothesis" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService ensureLearningFilledForComplete throws when no learning exists" name="LearningsService ensureLearningFilledForComplete throws when no learning exists" time="0.001">
+    </testcase>
+    <testcase classname="LearningsService ensureLearningFilledForComplete throws when learning exists but hypothesis and notes are empty" name="LearningsService ensureLearningFilledForComplete throws when learning exists but hypothesis and notes are empty" time="0">
+    </testcase>
+    <testcase classname="LearningsService ensureLearningFilledForComplete does not throw when existing learning has hypothesis" name="LearningsService ensureLearningFilledForComplete does not throw when existing learning has hypothesis" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="FlagsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.205" tests="9">
+    <testcase classname="FlagsService create should create and return a flag" name="FlagsService create should create and return a flag" time="0.008">
+    </testcase>
+    <testcase classname="FlagsService create should throw ConflictException when key already exists" name="FlagsService create should throw ConflictException when key already exists" time="0.055">
+    </testcase>
+    <testcase classname="FlagsService create should throw BadRequestException when defaultValue does not match type" name="FlagsService create should throw BadRequestException when defaultValue does not match type" time="0.001">
+    </testcase>
+    <testcase classname="FlagsService findAll should return active flags sorted by key" name="FlagsService findAll should return active flags sorted by key" time="0.001">
+    </testcase>
+    <testcase classname="FlagsService findByKey should return flag when found" name="FlagsService findByKey should return flag when found" time="0.002">
+    </testcase>
+    <testcase classname="FlagsService findByKey should throw NotFoundException when flag not found" name="FlagsService findByKey should throw NotFoundException when flag not found" time="0.001">
+    </testcase>
+    <testcase classname="FlagsService updateDefaultValue should update and return flag when value matches type" name="FlagsService updateDefaultValue should update and return flag when value matches type" time="0.001">
+    </testcase>
+    <testcase classname="FlagsService updateDefaultValue should throw NotFoundException when flag not found" name="FlagsService updateDefaultValue should throw NotFoundException when flag not found" time="0.002">
+    </testcase>
+    <testcase classname="FlagsService updateDefaultValue should throw BadRequestException when new value does not match flag type" name="FlagsService updateDefaultValue should throw BadRequestException when new value does not match flag type" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="TargetingDslService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.11" tests="16">
+    <testcase classname="TargetingDslService validate valid simple expression" name="TargetingDslService validate valid simple expression" time="0.001">
+    </testcase>
+    <testcase classname="TargetingDslService validate valid complex expression" name="TargetingDslService validate valid complex expression" time="0.001">
+    </testcase>
+    <testcase classname="TargetingDslService validate normalizes extra whitespace" name="TargetingDslService validate normalizes extra whitespace" time="0.001">
+    </testcase>
+    <testcase classname="TargetingDslService validate rejects empty expression" name="TargetingDslService validate rejects empty expression" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService validate rejects whitespace-only expression" name="TargetingDslService validate rejects whitespace-only expression" time="0.001">
+    </testcase>
+    <testcase classname="TargetingDslService validate returns parse error for invalid syntax" name="TargetingDslService validate returns parse error for invalid syntax" time="0.001">
+    </testcase>
+    <testcase classname="TargetingDslService validate returns error position for unterminated string" name="TargetingDslService validate returns error position for unterminated string" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService evaluate returns true for null expression (no targeting)" name="TargetingDslService evaluate returns true for null expression (no targeting)" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService evaluate evaluates simple expression" name="TargetingDslService evaluate evaluates simple expression" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService evaluate evaluates IN expression" name="TargetingDslService evaluate evaluates IN expression" time="0.001">
+    </testcase>
+    <testcase classname="TargetingDslService evaluate evaluates complex AND/OR" name="TargetingDslService evaluate evaluates complex AND/OR" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService normalize normalizes whitespace" name="TargetingDslService normalize normalizes whitespace" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService normalize preserves AND/OR structure" name="TargetingDslService normalize preserves AND/OR structure" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService normalize adds parens around OR inside AND" name="TargetingDslService normalize adds parens around OR inside AND" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService parse returns AST for valid expression" name="TargetingDslService parse returns AST for valid expression" time="0">
+    </testcase>
+    <testcase classname="TargetingDslService parse throws for invalid expression" name="TargetingDslService parse throws for invalid expression" time="0.056">
+    </testcase>
+  </testsuite>
+  <testsuite name="ClickHouseService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.167" tests="13">
+    <testcase classname="ClickHouseService ping returns true when client ping succeeds" name="ClickHouseService ping returns true when client ping succeeds" time="0.002">
+    </testcase>
+    <testcase classname="ClickHouseService ping returns false when client ping throws" name="ClickHouseService ping returns false when client ping throws" time="0">
+    </testcase>
+    <testcase classname="ClickHouseService insertEvents does nothing when rows array is empty" name="ClickHouseService insertEvents does nothing when rows array is empty" time="0.002">
+    </testcase>
+    <testcase classname="ClickHouseService insertEvents calls client insert with table and values when rows provided" name="ClickHouseService insertEvents calls client insert with table and values when rows provided" time="0.002">
+    </testcase>
+    <testcase classname="ClickHouseService findEventIds returns empty set when eventIds is empty" name="ClickHouseService findEventIds returns empty set when eventIds is empty" time="0.002">
+    </testcase>
+    <testcase classname="ClickHouseService findEventIds returns set of event_id from query result" name="ClickHouseService findEventIds returns set of event_id from query result" time="0.002">
+    </testcase>
+    <testcase classname="ClickHouseService queryEvents returns empty array when decisionIds is empty" name="ClickHouseService queryEvents returns empty array when decisionIds is empty" time="0.001">
+    </testcase>
+    <testcase classname="ClickHouseService queryEvents returns EventRow array with parsed properties" name="ClickHouseService queryEvents returns EventRow array with parsed properties" time="0.003">
+    </testcase>
+    <testcase classname="ClickHouseService countEventsByDecisionIds returns zero total when decisionIds is empty" name="ClickHouseService countEventsByDecisionIds returns zero total when decisionIds is empty" time="0.001">
+    </testcase>
+    <testcase classname="ClickHouseService countEventsByDecisionIds returns total and byType from query result" name="ClickHouseService countEventsByDecisionIds returns total and byType from query result" time="0.001">
+    </testcase>
+    <testcase classname="ClickHouseService countUnattributedEvents returns 0 when decisionIds is empty" name="ClickHouseService countUnattributedEvents returns 0 when decisionIds is empty" time="0">
+    </testcase>
+    <testcase classname="ClickHouseService countUnattributedEvents returns 0 when exposureRequiringTypes is empty" name="ClickHouseService countUnattributedEvents returns 0 when exposureRequiringTypes is empty" time="0.001">
+    </testcase>
+    <testcase classname="ClickHouseService countUnattributedEvents returns count from query result" name="ClickHouseService countUnattributedEvents returns count from query result" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="ExperimentsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="3.185" tests="15">
+    <testcase classname="ExperimentsService create - variant validation should throw when no variant has isControl: true" name="ExperimentsService create - variant validation should throw when no variant has isControl: true" time="0.011">
+    </testcase>
+    <testcase classname="ExperimentsService create - variant validation should throw when more than one variant has isControl: true" name="ExperimentsService create - variant validation should throw when more than one variant has isControl: true" time="0.004">
+    </testcase>
+    <testcase classname="ExperimentsService create - variant validation should throw when sum of variant weights does not equal trafficAllocation" name="ExperimentsService create - variant validation should throw when sum of variant weights does not equal trafficAllocation" time="0.004">
+    </testcase>
+    <testcase classname="ExperimentsService create - success should create experiment, variants and metrics when dto is valid" name="ExperimentsService create - success should create experiment, variants and metrics when dto is valid" time="0.003">
+    </testcase>
+    <testcase classname="ExperimentsService create - success should persist hypothesis and tags when provided in DTO" name="ExperimentsService create - success should persist hypothesis and tags when provided in DTO" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService start should throw when experiment status is not approved" name="ExperimentsService start should throw when experiment status is not approved" time="0.002">
+    </testcase>
+    <testcase classname="ExperimentsService start should throw ConflictException when another experiment for same flag is running or paused" name="ExperimentsService start should throw ConflictException when another experiment for same flag is running or paused" time="0.008">
+    </testcase>
+    <testcase classname="ExperimentsService getActiveExperiments returns experiments with running or paused status for flag" name="ExperimentsService getActiveExperiments returns experiments with running or paused status for flag" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService complete calls createOrUpdateFromComplete after saving experiment" name="ExperimentsService complete calls createOrUpdateFromComplete after saving experiment" time="0.011">
+    </testcase>
+    <testcase classname="ExperimentsService getVariants returns variants for experiment" name="ExperimentsService getVariants returns variants for experiment" time="0.009">
+    </testcase>
+    <testcase classname="ExperimentsService getVariants throws BadRequestException for invalid experiment id" name="ExperimentsService getVariants throws BadRequestException for invalid experiment id" time="0.003">
+    </testcase>
+    <testcase classname="ExperimentsService getChangelog returns changelog entries sorted by createdAt desc" name="ExperimentsService getChangelog returns changelog entries sorted by createdAt desc" time="0.003">
+    </testcase>
+    <testcase classname="ExperimentsService getReviews returns reviews for experiment" name="ExperimentsService getReviews returns reviews for experiment" time="0.002">
+    </testcase>
+    <testcase classname="ExperimentsService pause (success) transitions running to paused and logs changelog" name="ExperimentsService pause (success) transitions running to paused and logs changelog" time="0.004">
+    </testcase>
+    <testcase classname="ExperimentsService resume (success) transitions paused to running" name="ExperimentsService resume (success) transitions paused to running" time="0.026">
+    </testcase>
+  </testsuite>
+  <testsuite name="evaluator" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.032" tests="20">
+    <testcase classname="evaluator == with matching string" name="evaluator == with matching string" time="0.001">
+    </testcase>
+    <testcase classname="evaluator == with non-matching string" name="evaluator == with non-matching string" time="0">
+    </testcase>
+    <testcase classname="evaluator != operator" name="evaluator != operator" time="0">
+    </testcase>
+    <testcase classname="evaluator &gt; operator" name="evaluator &gt; operator" time="0">
+    </testcase>
+    <testcase classname="evaluator &gt;= operator" name="evaluator &gt;= operator" time="0">
+    </testcase>
+    <testcase classname="evaluator &lt; operator" name="evaluator &lt; operator" time="0">
+    </testcase>
+    <testcase classname="evaluator &lt;= operator" name="evaluator &lt;= operator" time="0.001">
+    </testcase>
+    <testcase classname="evaluator IN operator" name="evaluator IN operator" time="0.001">
+    </testcase>
+    <testcase classname="evaluator NOT IN operator" name="evaluator NOT IN operator" time="0.004">
+    </testcase>
+    <testcase classname="evaluator boolean comparison" name="evaluator boolean comparison" time="0.001">
+    </testcase>
+    <testcase classname="evaluator AND logic" name="evaluator AND logic" time="0">
+    </testcase>
+    <testcase classname="evaluator OR logic" name="evaluator OR logic" time="0.001">
+    </testcase>
+    <testcase classname="evaluator NOT logic" name="evaluator NOT logic" time="0">
+    </testcase>
+    <testcase classname="evaluator complex nested expression" name="evaluator complex nested expression" time="0.001">
+    </testcase>
+    <testcase classname="evaluator missing attribute returns false" name="evaluator missing attribute returns false" time="0">
+    </testcase>
+    <testcase classname="evaluator dotted field resolution" name="evaluator dotted field resolution" time="0">
+    </testcase>
+    <testcase classname="evaluator TZ example: country IN + version + platform" name="evaluator TZ example: country IN + version + platform" time="0.001">
+    </testcase>
+    <testcase classname="evaluator date type (TZ 2.7: date YYYY-MM-DD) compares dates as date type for == and !=" name="evaluator date type (TZ 2.7: date YYYY-MM-DD) compares dates as date type for == and !=" time="0">
+    </testcase>
+    <testcase classname="evaluator date type (TZ 2.7: date YYYY-MM-DD) compares dates for ordering (&gt;, &gt;=, &lt;, &lt;=)" name="evaluator date type (TZ 2.7: date YYYY-MM-DD) compares dates for ordering (&gt;, &gt;=, &lt;, &lt;=)" time="0.001">
+    </testcase>
+    <testcase classname="evaluator date type (TZ 2.7: date YYYY-MM-DD) IN with date values compares as date type" name="evaluator date type (TZ 2.7: date YYYY-MM-DD) IN with date values compares as date type" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="tokenizer" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.045" tests="13">
+    <testcase classname="tokenizer tokenizes a simple comparison" name="tokenizer tokenizes a simple comparison" time="0.001">
+    </testcase>
+    <testcase classname="tokenizer tokenizes numeric comparison" name="tokenizer tokenizes numeric comparison" time="0">
+    </testcase>
+    <testcase classname="tokenizer tokenizes boolean values" name="tokenizer tokenizes boolean values" time="0">
+    </testcase>
+    <testcase classname="tokenizer tokenizes AND / OR / NOT" name="tokenizer tokenizes AND / OR / NOT" time="0.001">
+    </testcase>
+    <testcase classname="tokenizer tokenizes NOT IN as single token" name="tokenizer tokenizes NOT IN as single token" time="0">
+    </testcase>
+    <testcase classname="tokenizer tokenizes IN with array" name="tokenizer tokenizes IN with array" time="0">
+    </testcase>
+    <testcase classname="tokenizer tokenizes parentheses" name="tokenizer tokenizes parentheses" time="0">
+    </testcase>
+    <testcase classname="tokenizer tokenizes dotted field names" name="tokenizer tokenizes dotted field names" time="0">
+    </testcase>
+    <testcase classname="tokenizer tokenizes all comparison operators" name="tokenizer tokenizes all comparison operators" time="0.002">
+    </testcase>
+    <testcase classname="tokenizer tokenizes negative numbers" name="tokenizer tokenizes negative numbers" time="0.001">
+    </testcase>
+    <testcase classname="tokenizer tokenizes decimal numbers" name="tokenizer tokenizes decimal numbers" time="0.001">
+    </testcase>
+    <testcase classname="tokenizer throws on unterminated string" name="tokenizer throws on unterminated string" time="0.011">
+    </testcase>
+    <testcase classname="tokenizer throws on unexpected character" name="tokenizer throws on unexpected character" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="hashSubjectForExperiment" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.039" tests="13">
+    <testcase classname="hashSubjectForExperiment should return consistent hash for same inputs" name="hashSubjectForExperiment should return consistent hash for same inputs" time="0.002">
+    </testcase>
+    <testcase classname="hashSubjectForExperiment should return different hashes for different users" name="hashSubjectForExperiment should return different hashes for different users" time="0.001">
+    </testcase>
+    <testcase classname="hashSubjectForExperiment should return different hashes for different experiments" name="hashSubjectForExperiment should return different hashes for different experiments" time="0.001">
+    </testcase>
+    <testcase classname="hashSubjectForExperiment should return same result when same salt is passed explicitly" name="hashSubjectForExperiment should return same result when same salt is passed explicitly" time="0.002">
+    </testcase>
+    <testcase classname="hashSubjectForExperiment should return different result for different salt" name="hashSubjectForExperiment should return different result for different salt" time="0.001">
+    </testcase>
+    <testcase classname="isInSegment should return stable result for same subject and experiment" name="isInSegment should return stable result for same subject and experiment" time="0.001">
+    </testcase>
+    <testcase classname="isInSegment should return false when trafficAllocation is 0" name="isInSegment should return false when trafficAllocation is 0" time="0.001">
+    </testcase>
+    <testcase classname="isInSegment should return true when trafficAllocation is 100" name="isInSegment should return true when trafficAllocation is 100" time="0.002">
+    </testcase>
+    <testcase classname="isInSegment should distribute users roughly when trafficAllocation is 50" name="isInSegment should distribute users roughly when trafficAllocation is 50" time="0.002">
+    </testcase>
+    <testcase classname="assignVariant should return same variant for same subject and experiment" name="assignVariant should return same variant for same subject and experiment" time="0.001">
+    </testcase>
+    <testcase classname="assignVariant should throw when variants array is empty" name="assignVariant should throw when variants array is empty" time="0.004">
+    </testcase>
+    <testcase classname="assignVariant should always return the only variant when weight is 100" name="assignVariant should always return the only variant when weight is 100" time="0.001">
+    </testcase>
+    <testcase classname="assignVariant should return one of the variants for fixed subject/experiment" name="assignVariant should return one of the variants for fixed subject/experiment" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="DecisionsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="3.297" tests="13">
+    <testcase classname="DecisionsService decide — default value (no experiments) returns default when no active experiments exist" name="DecisionsService decide — default value (no experiments) returns default when no active experiments exist" time="0.023">
+    </testcase>
+    <testcase classname="DecisionsService decide — default value (no experiments) returns default when only experiment is paused (TZ 2.5: paused does not issue value)" name="DecisionsService decide — default value (no experiments) returns default when only experiment is paused (TZ 2.5: paused does not issue value)" time="0.002">
+    </testcase>
+    <testcase classname="DecisionsService decide — default value (no experiments) returns default for each flag when multiple flags requested" name="DecisionsService decide — default value (no experiments) returns default for each flag when multiple flags requested" time="0.018">
+    </testcase>
+    <testcase classname="DecisionsService decide — experiment variant returns experiment variant when experiment is active and user is in segment" name="DecisionsService decide — experiment variant returns experiment variant when experiment is active and user is in segment" time="0.003">
+    </testcase>
+    <testcase classname="DecisionsService decide — determinism returns the same variant for the same subjectId across repeated calls" name="DecisionsService decide — determinism returns the same variant for the same subjectId across repeated calls" time="0.003">
+    </testcase>
+    <testcase classname="DecisionsService decide — targeting rule rejects user returns default when user does not match targeting" name="DecisionsService decide — targeting rule rejects user returns default when user does not match targeting" time="0.01">
+    </testcase>
+    <testcase classname="DecisionsService decide — protection: cooldown blocks participation returns default when subject is on cooldown" name="DecisionsService decide — protection: cooldown blocks participation returns default when subject is on cooldown" time="0.003">
+    </testcase>
+    <testcase classname="DecisionsService decide — protection: quota blocks participation returns default when subject has no free experiment slots" name="DecisionsService decide — protection: quota blocks participation returns default when subject has no free experiment slots" time="0.003">
+    </testcase>
+    <testcase classname="DecisionsService decide — negative: unknown flag throws when flagKey does not exist" name="DecisionsService decide — negative: unknown flag throws when flagKey does not exist" time="0.007">
+    </testcase>
+    <testcase classname="DecisionsService decide — cache on cache miss runs inner logic and stores response in cache" name="DecisionsService decide — cache on cache miss runs inner logic and stores response in cache" time="0.02">
+    </testcase>
+    <testcase classname="DecisionsService decide — cache on cache hit returns cached response and skips inner logic" name="DecisionsService decide — cache on cache hit returns cached response and skips inner logic" time="0.012">
+    </testcase>
+    <testcase classname="DecisionsService decide — cache when cache disabled (ttlSeconds 0) does not call get or set" name="DecisionsService decide — cache when cache disabled (ttlSeconds 0) does not call get or set" time="0.004">
+    </testcase>
+    <testcase classname="DecisionsService decide — cache on cache get error falls back to inner logic" name="DecisionsService decide — cache on cache get error falls back to inner logic" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="ExperimentsService — lifecycle negative tests" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:36:58" time="3.275" tests="18">
+    <testcase classname="ExperimentsService — lifecycle negative tests start — can only start from approved throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests start — can only start from approved throws when experiment is in draft" time="0.01">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests start — can only start from approved throws when experiment is already running" name="ExperimentsService — lifecycle negative tests start — can only start from approved throws when experiment is already running" time="0.002">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests start — can only start from approved throws when experiment is in review" name="ExperimentsService — lifecycle negative tests start — can only start from approved throws when experiment is in review" time="0.006">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests pause — can only pause running throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests pause — can only pause running throws when experiment is in draft" time="0.003">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests pause — can only pause running throws when experiment is already paused" name="ExperimentsService — lifecycle negative tests pause — can only pause running throws when experiment is already paused" time="0.002">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests resume — can only resume paused throws when experiment is running" name="ExperimentsService — lifecycle negative tests resume — can only resume paused throws when experiment is running" time="0.005">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests resume — can only resume paused throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests resume — can only resume paused throws when experiment is in draft" time="0.039">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests requestReview — only from draft throws when experiment is running" name="ExperimentsService — lifecycle negative tests requestReview — only from draft throws when experiment is running" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests requestReview — only from draft throws when experiment is already in review" name="ExperimentsService — lifecycle negative tests requestReview — only from draft throws when experiment is already in review" time="0.003">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests approve — only from review throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests approve — only from review throws when experiment is in draft" time="0.003">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests reject — only from review throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests reject — only from review throws when experiment is in draft" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests complete — only running or paused throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests complete — only running or paused throws when experiment is in draft" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests complete — only running or paused throws when experiment is in review" name="ExperimentsService — lifecycle negative tests complete — only running or paused throws when experiment is in review" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests archive — only from completed throws when experiment is running" name="ExperimentsService — lifecycle negative tests archive — only from completed throws when experiment is running" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests revise — only from rejected throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests revise — only from rejected throws when experiment is in draft" time="0.001">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests revise — only from rejected throws when experiment is running" name="ExperimentsService — lifecycle negative tests revise — only from rejected throws when experiment is running" time="0.005">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests requestRework — only from review throws when experiment is in draft" name="ExperimentsService — lifecycle negative tests requestRework — only from review throws when experiment is in draft" time="0.015">
+    </testcase>
+    <testcase classname="ExperimentsService — lifecycle negative tests findById — invalid id throws BadRequestException for invalid ObjectId" name="ExperimentsService — lifecycle negative tests findById — invalid id throws BadRequestException for invalid ObjectId" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="parser" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.07" tests="17">
+    <testcase classname="parser parses simple comparison" name="parser parses simple comparison" time="0.001">
+    </testcase>
+    <testcase classname="parser parses numeric comparison" name="parser parses numeric comparison" time="0">
+    </testcase>
+    <testcase classname="parser parses boolean comparison" name="parser parses boolean comparison" time="0">
+    </testcase>
+    <testcase classname="parser parses IN with array" name="parser parses IN with array" time="0">
+    </testcase>
+    <testcase classname="parser parses NOT IN with array" name="parser parses NOT IN with array" time="0">
+    </testcase>
+    <testcase classname="parser parses AND" name="parser parses AND" time="0.001">
+    </testcase>
+    <testcase classname="parser parses OR" name="parser parses OR" time="0">
+    </testcase>
+    <testcase classname="parser parses NOT" name="parser parses NOT" time="0">
+    </testcase>
+    <testcase classname="parser parses nested parentheses" name="parser parses nested parentheses" time="0">
+    </testcase>
+    <testcase classname="parser respects operator precedence: AND binds tighter than OR" name="parser respects operator precedence: AND binds tighter than OR" time="0">
+    </testcase>
+    <testcase classname="parser parses chained AND" name="parser parses chained AND" time="0">
+    </testcase>
+    <testcase classname="parser parses dotted field names" name="parser parses dotted field names" time="0">
+    </testcase>
+    <testcase classname="parser parses complex expression from TZ example" name="parser parses complex expression from TZ example" time="0.001">
+    </testcase>
+    <testcase classname="parser throws on missing operator" name="parser throws on missing operator" time="0.044">
+    </testcase>
+    <testcase classname="parser throws on missing value" name="parser throws on missing value" time="0.001">
+    </testcase>
+    <testcase classname="parser throws on empty array" name="parser throws on empty array" time="0">
+    </testcase>
+    <testcase classname="parser throws on trailing tokens" name="parser throws on trailing tokens" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="AppController" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.111" tests="1">
+    <testcase classname="AppController root should return &quot;Hello World!&quot;" name="AppController root should return &quot;Hello World!&quot;" time="0.004">
+    </testcase>
+  </testsuite>
+  <testsuite name="ReportsController" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:00" time="0.921" tests="7">
+    <testcase classname="ReportsController getReport — valid request returns report with variants and metrics for a valid period" name="ReportsController getReport — valid request returns report with variants and metrics for a valid period" time="0.003">
+    </testcase>
+    <testcase classname="ReportsController getReport — negative: missing from/to throws BadRequestException when &quot;from&quot; is missing" name="ReportsController getReport — negative: missing from/to throws BadRequestException when &quot;from&quot; is missing" time="0.002">
+    </testcase>
+    <testcase classname="ReportsController getReport — negative: missing from/to throws BadRequestException when &quot;to&quot; is missing" name="ReportsController getReport — negative: missing from/to throws BadRequestException when &quot;to&quot; is missing" time="0.001">
+    </testcase>
+    <testcase classname="ReportsController getReport — negative: missing from/to throws BadRequestException when both from and to are missing" name="ReportsController getReport — negative: missing from/to throws BadRequestException when both from and to are missing" time="0.001">
+    </testcase>
+    <testcase classname="ReportsController getReport — negative: invalid date format throws BadRequestException on malformed date" name="ReportsController getReport — negative: invalid date format throws BadRequestException on malformed date" time="0.001">
+    </testcase>
+    <testcase classname="ReportsController getReport — negative: from &gt; to throws BadRequestException when from is after to" name="ReportsController getReport — negative: from &gt; to throws BadRequestException when from is after to" time="0.001">
+    </testcase>
+    <testcase classname="ReportsController getReport — negative: experiment not found throws NotFoundException when service throws for unknown experiment" name="ReportsController getReport — negative: experiment not found throws NotFoundException when service throws for unknown experiment" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="EventsService" errors="0" failures="0" skipped="0" timestamp="2026-03-09T14:37:01" time="0.182" tests="6">
+    <testcase classname="EventsService createBatch — valid events accepts valid events and returns accepted count" name="EventsService createBatch — valid events accepts valid events and returns accepted count" time="0.003">
+    </testcase>
+    <testcase classname="EventsService createBatch — valid events accepts multiple events in a single batch" name="EventsService createBatch — valid events accepts multiple events in a single batch" time="0">
+    </testcase>
+    <testcase classname="EventsService createBatch — deduplication detects duplicate events by eventId" name="EventsService createBatch — deduplication detects duplicate events by eventId" time="0.001">
+    </testcase>
+    <testcase classname="EventsService createBatch — negative: unknown event type rejects events with unknown eventType" name="EventsService createBatch — negative: unknown event type rejects events with unknown eventType" time="0.001">
+    </testcase>
+    <testcase classname="EventsService createBatch — negative: missing required fields rejects events missing required properties" name="EventsService createBatch — negative: missing required fields rejects events missing required properties" time="0">
+    </testcase>
+    <testcase classname="EventsService createBatch — negative: ClickHouse failure marks all events as rejected when ClickHouse insert fails" name="EventsService createBatch — negative: ClickHouse failure marks all events as rejected when ClickHouse insert fails" time="0.001">
+    </testcase>
+  </testsuite>
+</testsuites>

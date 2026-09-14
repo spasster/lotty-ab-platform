@@ -1,0 +1,148 @@
+stages:
+  - lint
+  - test
+  - build
+  - e2e
+  - smoke
+
+variables:
+  NODE_VERSION: "20"
+
+default:
+  cache:
+    key:
+      files:
+        - ab-service/package-lock.json
+      prefix: "${CI_COMMIT_REF_SLUG}-deps"
+    paths:
+      - ab-service/node_modules
+
+# --- Lint ---
+lint:
+  stage: lint
+  image: "node:${NODE_VERSION}-alpine"
+  before_script:
+    - cd ab-service && rm -rf node_modules && npm install
+  script:
+    - npm run lint
+    - npm run format -- --check "src/**/*.ts" "test/**/*.ts"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# --- Unit tests + coverage ---
+test:
+  stage: test
+  image: "node:${NODE_VERSION}-alpine"
+  before_script:
+    - cd ab-service && rm -rf node_modules && npm install
+  script:
+    - npm run test:cov
+  coverage: '/All files[^|]*\|[^|]*\s+([\d.]+)/'
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: ab-service/coverage/cobertura-coverage.xml
+      junit: ab-service/junit/junit.xml
+    paths:
+      - ab-service/coverage/
+      - ab-service/junit/
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# --- Audit ---
+audit:
+  stage: test
+  image: "node:${NODE_VERSION}-alpine"
+  before_script:
+    - cd ab-service && rm -rf node_modules && npm install
+  script:
+    - npm audit --audit-level=high
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# --- Build ---
+build:
+  stage: build
+  image: "node:${NODE_VERSION}-alpine"
+  before_script:
+    - cd ab-service && rm -rf node_modules && npm install
+  script:
+    - npm run build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# --- E2E (services: mongo, redis, clickhouse) ---
+e2e:
+  stage: e2e
+  image: "node:${NODE_VERSION}-alpine"
+  services:
+    - name: mongo:7
+      alias: mongo
+    - redis:7-alpine
+    - name: clickhouse/clickhouse-server:24
+      alias: clickhouse
+  variables:
+    MONGODB_URI: "mongodb://mongo:27017/ab-platform"
+    REDIS_HOST: "redis"
+    REDIS_PORT: "6379"
+    CLICKHOUSE_URL: "http://clickhouse:8123"
+    JWT_SECRET: "ci-secret"
+  before_script:
+    - cd ab-service && rm -rf node_modules && npm install
+  script:
+    - npm run test:e2e
+  timeout: 5m
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# --- Docker build ---
+docker-build:
+  stage: build
+  image: docker:24
+  services:
+    - docker:dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST: tcp://docker:2375
+  before_script:
+    - docker info
+  script:
+    - docker build -t ab-service:ci ./ab-service
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# --- Demo smoke (compose up, wait for ready, run 00-health) ---
+demo-smoke:
+  stage: smoke
+  image: docker:24
+  services:
+    - docker:dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST: tcp://docker:2375
+  before_script:
+    - apk add --no-cache curl python3 bash
+    - docker info
+  script:
+    - docker compose up -d --build
+    - |
+      for i in $(seq 1 24); do
+        curl -sf http://localhost:3000/ready && break || sleep 5
+      done
+    - export BASE_URL=http://localhost:3000
+    - bash docs/demo/00-health/run.sh
+  needs:
+    - docker-build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learnings Library</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem 2rem; max-width: 1200px; }
+    h1 { margin-bottom: 0.5rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    .toolbar label { display: flex; align-items: center; gap: 0.25rem; }
+    input[type="text"], select { padding: 0.35rem 0.5rem; }
+    button { padding: 0.4rem 0.75rem; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #f0f0f0; }
+    tr:hover { background: #f8f8f8; }
+    tr.selected { background: #e0e8f0; }
+    .details { margin-top: 1rem; padding: 1rem; border: 1px solid #ccc; border-radius: 4px; background: #fafafa; }
+    .details h3 { margin-top: 0; }
+    .details p { margin: 0.3rem 0; white-space: pre-wrap; }
+    .similar-list { margin-top: 0.5rem; }
+    .similar-item { padding: 0.5rem; border: 1px solid #ddd; margin-bottom: 0.3rem; border-radius: 4px; background: #fff; }
+    .token-hint { font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
+    .error { color: #c00; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Learnings Library</h1>
+  <p class="token-hint">Для запросов к API укажите JWT (получить после логина в Swagger). Токен сохраняется в сессии.</p>
+  <div class="toolbar">
+    <label>JWT: <input type="password" id="token" placeholder="Bearer token" style="width: 280px;" /></label>
+    <label>Поиск: <input type="text" id="search" placeholder="подстрока в названии, гипотезе, тегах…" style="width: 220px;" /></label>
+    <label>Флаг: <input type="text" id="flagKey" placeholder="flagKey" style="width: 120px;" /></label>
+    <label>Результат:
+      <select id="result">
+        <option value="">—</option>
+        <option value="rollout_winner">rollout_winner</option>
+        <option value="rollback">rollback</option>
+        <option value="no_effect">no_effect</option>
+      </select>
+    </label>
+    <button id="btnSearch">Поиск</button>
+  </div>
+  <p class="token-hint">Поиск по подстроке в названии, гипотезе, заметках и тегах (например: эффект, rollout, guardrails). Фильтры — по флагу и результату.</p>
+  <div id="error" class="error"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Эксперимент</th>
+        <th>Флаг</th>
+        <th>Результат</th>
+        <th>Метрика</th>
+        <th>Теги</th>
+        <th>Обновлён</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div id="details" class="details" style="display: none;">
+    <h3>Детали</h3>
+    <p><strong>Гипотеза:</strong> <span id="detHypothesis"></span></p>
+    <p><strong>Заметки:</strong> <span id="detNotes"></span></p>
+    <p><strong>Guardrails:</strong> <span id="detGuardrails"></span></p>
+    <p><strong>Ссылки:</strong> <span id="detLinks"></span></p>
+    <button id="btnSimilar">Похожие эксперименты</button>
+    <div id="similarList" class="similar-list"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tokenInput = document.getElementById('token');
+      const searchInput = document.getElementById('search');
+      const flagKeyInput = document.getElementById('flagKey');
+      const resultSelect = document.getElementById('result');
+      const btnSearch = document.getElementById('btnSearch');
+      const tbody = document.getElementById('tbody');
+      const errorEl = document.getElementById('error');
+      const detailsEl = document.getElementById('details');
+      const detHypothesis = document.getElementById('detHypothesis');
+      const detNotes = document.getElementById('detNotes');
+      const detGuardrails = document.getElementById('detGuardrails');
+      const detLinks = document.getElementById('detLinks');
+      const btnSimilar = document.getElementById('btnSimilar');
+      const similarList = document.getElementById('similarList');
+
+      const STORAGE_KEY = 'learnings_ui_token';
+      if (sessionStorage.getItem(STORAGE_KEY)) tokenInput.value = sessionStorage.getItem(STORAGE_KEY);
+      tokenInput.addEventListener('change', function () { sessionStorage.setItem(STORAGE_KEY, tokenInput.value); });
+
+      function headers() {
+        const t = tokenInput.value.trim();
+        const h = { 'Content-Type': 'application/json' };
+        if (t) h['Authorization'] = 'Bearer ' + t;
+        return h;
+      }
+
+      function setError(msg) {
+        errorEl.textContent = msg || '';
+      }
+
+      let selectedId = null;
+      let allLearnings = [];
+
+      function renderRow(l) {
+        const tr = document.createElement('tr');
+        tr.dataset.id = l.experimentId;
+        tr.innerHTML =
+          '<td>' + (l.experimentName || '') + '</td>' +
+          '<td>' + (l.context && l.context.flagKey || '') + '</td>' +
+          '<td>' + (l.result || '') + '</td>' +
+          '<td>' + (l.primaryMetricKey || '') + '</td>' +
+          '<td>' + (l.context && l.context.tags && l.context.tags.length ? l.context.tags.join(', ') : '') + '</td>' +
+          '<td>' + (l.updatedAt ? new Date(l.updatedAt).toLocaleString() : '') + '</td>';
+        tr.addEventListener('click', function () {
+          document.querySelectorAll('#tbody tr.selected').forEach(function (r) { r.classList.remove('selected'); });
+          tr.classList.add('selected');
+          selectedId = l.experimentId;
+          showDetails(l);
+        });
+        return tr;
+      }
+
+      function showDetails(l) {
+        detailsEl.style.display = 'block';
+        detHypothesis.textContent = l.hypothesis || '—';
+        detNotes.textContent = l.notes || '—';
+        const gr = l.guardrailsSummary && l.guardrailsSummary.length
+          ? l.guardrailsSummary.map(function (g) { return g.metricKey + ' (порог ' + g.threshold + ')'; }).join(', ')
+          : '—';
+        detGuardrails.textContent = gr;
+        const links = [];
+        if (l.links && l.links.reportUrl) links.push('<a href="' + l.links.reportUrl + '" target="_blank">Отчёт</a>');
+        if (l.links && l.links.ticketUrl) links.push('<a href="' + l.links.ticketUrl + '" target="_blank">Тикет</a>');
+        detLinks.innerHTML = links.length ? links.join(' ') : '—';
+        similarList.innerHTML = '';
+      }
+
+      function loadList() {
+        const params = new URLSearchParams();
+        if (searchInput.value.trim()) params.set('search', searchInput.value.trim());
+        if (flagKeyInput.value.trim()) params.set('flagKey', flagKeyInput.value.trim());
+        if (resultSelect.value) params.set('result', resultSelect.value);
+        const url = '/api/learnings' + (params.toString() ? '?' + params.toString() : '');
+        fetch(url, { headers: headers() })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+            return res.json();
+          })
+          .then(function (data) {
+            setError('');
+            allLearnings = Array.isArray(data) ? data : [];
+            tbody.innerHTML = '';
+            allLearnings.forEach(function (l) {
+              const id = l.experimentId && l.experimentId._id ? l.experimentId._id : l.experimentId;
+              const row = renderRow({ ...l, experimentId: id });
+              tbody.appendChild(row);
+            });
+          })
+          .catch(function (err) {
+            setError(err.message || 'Ошибка загрузки');
+            tbody.innerHTML = '';
+          });
+      }
+
+      btnSearch.addEventListener('click', loadList);
+      loadList();
+
+      btnSimilar.addEventListener('click', function () {
+        if (!selectedId) return;
+        similarList.innerHTML = 'Загрузка…';
+        fetch('/api/experiments/' + selectedId + '/similar?limit=5', { headers: headers() })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+            return res.json();
+          })
+          .then(function (data) {
+            const list = Array.isArray(data) ? data : [];
+            similarList.innerHTML = '';
+            if (list.length === 0) {
+              similarList.innerHTML = '<p>Нет похожих экспериментов.</p>';
+              return;
+            }
+            list.forEach(function (item) {
+              const div = document.createElement('div');
+              div.className = 'similar-item';
+              div.innerHTML =
+                '<strong>' + (item.experimentName || item.experimentId) + '</strong> ' +
+                (item.flagKey ? ' [' + item.flagKey + '] ' : '') +
+                ' — ' + (item.result || '') +
+                (item.hadGuardrailTriggers ? ' <span style="color: #c00;">(guardrail срабатывал)</span>' : '') +
+                (item.reportUrl ? ' <a href="' + item.reportUrl + '" target="_blank">Отчёт</a>' : '');
+              similarList.appendChild(div);
+            });
+          })
+          .catch(function (err) {
+            similarList.innerHTML = '<p class="error">' + (err.message || 'Ошибка') + '</p>';
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
